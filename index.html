@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LegacyLens - Legacy Code Modernization Visualizer">
+  <title>LegacyLens — Legacy Code Modernization Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <noscript><div class="noscript-banner">LegacyLens requires JavaScript to run the interactive dashboard.</div></noscript>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <div class="brand-icon">&lt;/&gt;</div>
+        <div class="brand-copy">
+          <strong>LegacyLens</strong>
+          <span>Modernization Intelligence</span>
+        </div>
+        <button class="icon-btn sidebar-collapse" id="sidebarCollapse" aria-label="Collapse sidebar"><i class="fa-solid fa-angles-left"></i></button>
+      </div>
+
+      <div class="project-switcher">
+        <label for="projectSelect">Current Project</label>
+        <select id="projectSelect" aria-label="Current project">
+          <option value="atlas">Atlas ERP Legacy</option>
+          <option value="nova" disabled>Nova Banking Core — Demo unavailable</option>
+          <option value="mercury" disabled>Mercury CRM — Demo unavailable</option>
+        </select>
+        <div class="tech-badge"><i class="fa-brands fa-java"></i><span id="techBadgeText">Java Monolith</span></div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-page="overview"><i class="fa-solid fa-chart-pie"></i><span>Overview</span></button>
+        <button class="nav-item" data-page="architecture"><i class="fa-solid fa-diagram-project"></i><span>Architecture Map</span></button>
+        <button class="nav-item" data-page="health"><i class="fa-solid fa-heart-pulse"></i><span>Code Health</span></button>
+        <button class="nav-item" data-page="dependencies"><i class="fa-solid fa-code-branch"></i><span>Dependencies</span></button>
+        <button class="nav-item" data-page="modernization"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Modernization</span></button>
+        <button class="nav-item" data-page="migration"><i class="fa-solid fa-road"></i><span>Migration Plan</span></button>
+        <button class="nav-item" data-page="compare"><i class="fa-solid fa-code-compare"></i><span>Compare Architecture</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" id="aboutProjectBtn"><i class="fa-regular fa-circle-question"></i><span>About Project</span></button>
+        <div class="privacy-note"><i class="fa-solid fa-shield-halved"></i><span>Frontend Demo — No source code leaves your browser.</span></div>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+          <div class="breadcrumb" id="breadcrumb">Projects / Atlas ERP / Overview</div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-wrap">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input id="globalSearch" type="search" placeholder="Search modules, services, dependencies..." aria-label="Search architecture">
+            <div class="search-results" id="searchResults"></div>
+          </div>
+          <div class="dropdown-wrap">
+            <button class="icon-btn notification-btn" id="notificationBtn" aria-label="Notifications" title="Notifications">
+              <i class="fa-regular fa-bell"></i><span class="notification-badge" id="notificationBadge">4</span>
+            </button>
+            <div class="notification-dropdown" id="notificationDropdown">
+              <div class="dropdown-head"><strong>Notifications</strong><button class="text-btn" id="markAllRead">Mark all as read</button></div>
+              <div id="notificationList"></div>
+            </div>
+          </div>
+          <button class="primary-btn" id="analyzeBtn" title="Analyze codebase"><i class="fa-solid fa-play"></i><span>Analyze Codebase</span></button>
+          <div class="avatar" aria-label="User AD">AD</div>
+        </div>
+      </header>
+
+      <div class="project-banner hidden" id="projectBanner">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>Demo dataset for this project is not available yet. Switch back to Atlas ERP Legacy to explore the full analysis.</span>
+      </div>
+
+      <main class="content" id="mainContent">
+        <!-- OVERVIEW -->
+        <section class="page-section active" id="overview-page" data-page="overview">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">SYSTEM INTELLIGENCE</div>
+              <h1>Legacy Modernization Overview</h1>
+              <p>Understand your monolith, identify architectural risks, and explore a safer modernization path.</p>
+            </div>
+            <div class="heading-meta"><span class="status-badge success"><i class="fa-solid fa-circle-check"></i> Analysis Complete</span><span>Last analyzed: 12 Aug 2026</span></div>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="kpi-card"><div class="kpi-icon"><i class="fa-solid fa-cubes"></i></div><div><span>Total Modules</span><strong>47</strong><small>Across 218 source files</small></div></article>
+            <article class="kpi-card"><div class="kpi-icon"><i class="fa-solid fa-code"></i></div><div><span>Lines of Code</span><strong>184.6K</strong><small>Java source code</small></div></article>
+            <article class="kpi-card"><div class="kpi-icon warning"><i class="fa-solid fa-screwdriver-wrench"></i></div><div><span>Technical Debt</span><strong>38%</strong><small><span class="status-badge warning">High</span></small></div></article>
+            <article class="kpi-card"><div class="kpi-icon danger"><i class="fa-solid fa-arrows-spin"></i></div><div><span>Circular Dependencies</span><strong>12</strong><small><span class="status-badge danger">Critical</span></small></div></article>
+            <article class="kpi-card"><div class="kpi-icon success"><i class="fa-solid fa-gauge-high"></i></div><div><span>Modernization Readiness</span><strong>72%</strong><small><span class="status-badge success">Good Candidate</span></small></div></article>
+            <article class="kpi-card"><div class="kpi-icon purple"><i class="fa-solid fa-boxes-stacked"></i></div><div><span>Suggested Services</span><strong>8</strong><small>Potential microservices</small></div></article>
+          </div>
+
+          <div class="two-col overview-row">
+            <article class="panel readiness-panel">
+              <div class="panel-head"><div><span class="eyebrow">READINESS SCORE</span><h2>Modernization Readiness</h2></div><span class="status-badge success">Strong Potential</span></div>
+              <div class="readiness-layout">
+                <div class="readiness-ring" style="--value:72"><div><strong>72</strong><span>/ 100</span></div></div>
+                <div class="score-breakdown">
+                  <div class="metric-line"><div><span>Modularity</span><b>68%</b></div><div class="progress"><span style="width:68%"></span></div></div>
+                  <div class="metric-line"><div><span>Code Quality</span><b>74%</b></div><div class="progress"><span style="width:74%"></span></div></div>
+                  <div class="metric-line"><div><span>Test Coverage</span><b>61%</b></div><div class="progress"><span style="width:61%"></span></div></div>
+                  <div class="metric-line"><div><span>Dependency Health</span><b>57%</b></div><div class="progress"><span style="width:57%"></span></div></div>
+                  <div class="metric-line"><div><span>Service Readiness</span><b>82%</b></div><div class="progress"><span style="width:82%"></span></div></div>
+                </div>
+              </div>
+              <div class="recommendation"><i class="fa-solid fa-lightbulb"></i><p>The application has strong modernization potential, but critical module coupling should be reduced before service extraction.</p></div>
+            </article>
+
+            <article class="panel health-summary-panel">
+              <div class="panel-head"><div><span class="eyebrow">MODULE STATUS</span><h2>System Health Summary</h2></div></div>
+              <div class="health-summary-grid">
+                <button class="health-filter-card" data-risk-filter="Low"><span class="dot low"></span><small>Healthy Modules</small><strong>18</strong><span>Low risk</span></button>
+                <button class="health-filter-card" data-risk-filter="Medium"><span class="dot medium"></span><small>Warning Modules</small><strong>14</strong><span>Needs review</span></button>
+                <button class="health-filter-card" data-risk-filter="High"><span class="dot high"></span><small>High Risk Modules</small><strong>8</strong><span>Prioritize</span></button>
+                <button class="health-filter-card" data-risk-filter="Critical"><span class="dot critical"></span><small>Critical Modules</small><strong>7</strong><span>Immediate action</span></button>
+              </div>
+            </article>
+          </div>
+
+          <article class="panel graph-panel">
+            <div class="panel-head graph-head"><div><span class="eyebrow">LIVE ARCHITECTURE VIEW</span><h2>Current Monolith Architecture</h2><p>Click a node to inspect risk and recommendations.</p></div><div class="graph-actions"><button class="secondary-btn" data-page-link="architecture"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Full View</button><button class="icon-btn" id="overviewFitGraph" title="Fit architecture to screen"><i class="fa-solid fa-compress"></i></button></div></div>
+            <div class="graph-legend"><span><i class="dot low"></i>Low risk</span><span><i class="dot medium"></i>Medium</span><span><i class="dot high"></i>High</span><span><i class="dot critical"></i>Critical</span><span><i class="dot shared"></i>Shared dependency</span></div>
+            <div class="cy-container compact-graph" id="overviewArchitectureGraph"></div>
+          </article>
+
+          <article class="panel file-analyzer">
+            <div class="panel-head"><div><span class="eyebrow">LOCAL DEMO</span><h2>Analyze Your Legacy Project</h2><p>Choose local files to simulate a browser-only analysis.</p></div><span class="status-badge neutral"><i class="fa-solid fa-lock"></i> Local Only</span></div>
+            <div class="drop-zone" id="dropZone" tabindex="0">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <strong>Drop project files here</strong>
+              <span>or click to select local files</span>
+              <div class="file-types"><code>.java</code><code>.cs</code><code>.cpp</code><code>.js</code><code>.ts</code><code>.py</code></div>
+              <input type="file" id="fileInput" multiple hidden accept=".java,.cs,.cpp,.js,.ts,.py">
+            </div>
+            <div class="selected-files" id="selectedFiles"></div>
+            <button class="secondary-btn" id="runDemoAnalysis" disabled><i class="fa-solid fa-magnifying-glass-chart"></i> Run Demo Analysis</button>
+          </article>
+        </section>
+
+        <!-- ARCHITECTURE -->
+        <section class="page-section" id="architecture-page" data-page="architecture">
+          <div class="page-heading"><div><div class="eyebrow">ARCHITECTURE MAP</div><h1>Current Monolith Architecture</h1><p>Explore the module graph, shared dependencies, coupling paths and risk hotspots.</p></div><div class="heading-actions"><button class="secondary-btn" id="architectureFit"><i class="fa-solid fa-compress"></i> Fit Graph</button></div></div>
+          <div class="architecture-layout">
+            <article class="panel graph-panel full-graph-panel">
+              <div class="graph-toolbar"><div class="graph-legend"><span><i class="dot low"></i>Low</span><span><i class="dot medium"></i>Medium</span><span><i class="dot high"></i>High</span><span><i class="dot critical"></i>Critical</span><span><i class="dot shared"></i>Shared</span></div><span class="subtle">Zoom • Pan • Drag • Click</span></div>
+              <div class="cy-container full-graph" id="architectureGraph"></div>
+            </article>
+            <aside class="panel node-details inline-details" id="inlineNodeDetails"><div class="empty-node"><i class="fa-solid fa-arrow-pointer"></i><h3>Select a module</h3><p>Click any graph node to inspect metrics, dependencies and modernization guidance.</p></div></aside>
+          </div>
+        </section>
+
+        <!-- CODE HEALTH -->
+        <section class="page-section" id="health-page" data-page="health">
+          <div class="page-heading"><div><div class="eyebrow">QUALITY INTELLIGENCE</div><h1>Code Health Analysis</h1><p>Review maintainability, complexity, coverage, duplication and technical debt across the legacy system.</p></div></div>
+          <div class="kpi-grid health-kpis">
+            <article class="kpi-card"><div class="kpi-icon"><i class="fa-solid fa-wrench"></i></div><div><span>Maintainability</span><strong>64 / 100</strong></div></article>
+            <article class="kpi-card"><div class="kpi-icon warning"><i class="fa-solid fa-wave-square"></i></div><div><span>Complexity</span><strong>78 / 100</strong></div></article>
+            <article class="kpi-card"><div class="kpi-icon"><i class="fa-solid fa-clone"></i></div><div><span>Code Duplication</span><strong>17%</strong></div></article>
+            <article class="kpi-card"><div class="kpi-icon success"><i class="fa-solid fa-vial-circle-check"></i></div><div><span>Test Coverage</span><strong>61%</strong></div></article>
+            <article class="kpi-card"><div class="kpi-icon warning"><i class="fa-solid fa-triangle-exclamation"></i></div><div><span>Deprecated APIs</span><strong>29</strong></div></article>
+            <article class="kpi-card"><div class="kpi-icon danger"><i class="fa-solid fa-fire-flame-curved"></i></div><div><span>Critical Hotspots</span><strong>7</strong></div></article>
+          </div>
+          <div class="two-col charts-row">
+            <article class="panel chart-panel"><div class="panel-head"><div><span class="eyebrow">QUALITY PROFILE</span><h2>Code Health Radar</h2></div></div><div class="chart-wrap"><canvas id="healthRadar"></canvas></div></article>
+            <article class="panel chart-panel"><div class="panel-head"><div><span class="eyebrow">DEBT SEVERITY</span><h2>Technical Debt</h2></div></div><div class="debt-layout"><div class="chart-wrap small"><canvas id="debtDoughnut"></canvas></div><div class="debt-categories"><h3>Top Debt Categories</h3><div id="debtCategoryList"></div></div></div></article>
+          </div>
+          <article class="panel">
+            <div class="panel-head table-heading"><div><span class="eyebrow">PRIORITY QUEUE</span><h2>Code Hotspots</h2></div><div class="table-controls"><input id="hotspotSearch" class="compact-input" placeholder="Search module..."><select id="riskFilter"><option value="All">All risks</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select><select id="hotspotSort"><option value="complexity-desc">Complexity ↓</option><option value="complexity-asc">Complexity ↑</option><option value="coverage-asc">Coverage ↑</option></select></div></div>
+            <div class="table-scroll"><table class="data-table"><thead><tr><th>Module</th><th>Complexity</th><th>Coupling</th><th>Coverage</th><th>Risk</th><th>Recommendation</th></tr></thead><tbody id="hotspotTableBody"></tbody></table><div class="empty-state hidden" id="hotspotEmpty"><i class="fa-solid fa-filter-circle-xmark"></i><strong>No modules match your current filter.</strong></div></div>
+          </article>
+        </section>
+
+        <!-- DEPENDENCIES -->
+        <section class="page-section" id="dependencies-page" data-page="dependencies">
+          <div class="page-heading"><div><div class="eyebrow">COUPLING ANALYSIS</div><h1>Dependency Intelligence</h1><p>Explore module relationships and identify architecture bottlenecks.</p></div><div class="filter-tabs" id="dependencyFilters"><button class="active" data-filter="All">All</button><button data-filter="Critical">Critical</button><button data-filter="Circular">Circular</button><button data-filter="Shared">Shared</button></div></div>
+          <div class="alert-card danger-alert"><div><i class="fa-solid fa-triangle-exclamation"></i><div><strong>12 Circular Dependencies Detected</strong><span>Critical loops block independent testing and service extraction.</span></div></div><button class="secondary-btn" id="inspectDependencies">Inspect Dependencies</button></div>
+          <div class="two-col dependencies-row">
+            <article class="panel graph-panel"><div class="panel-head"><div><span class="eyebrow">CRITICAL LOOP</span><h2 id="dependencyGraphTitle">Dependency Graph</h2></div></div><div class="cy-container dependency-graph" id="dependencyGraph"></div></article>
+            <article class="panel inspector-card" id="circularInspector">
+              <div class="panel-head"><div><span class="eyebrow">INSPECTOR</span><h2>Circular Dependency #03</h2></div><span class="status-badge danger">Critical</span></div>
+              <div class="dependency-path"><code>OrderService</code><i class="fa-solid fa-arrow-right"></i><code>InventoryManager</code><i class="fa-solid fa-arrow-right"></i><code>PricingEngine</code><i class="fa-solid fa-arrow-right"></i><code>OrderService</code></div>
+              <h3>Impact</h3><ul class="impact-list"><li>Makes isolated testing difficult</li><li>Increases deployment risk</li><li>Creates hidden side effects</li><li>Prevents independent extraction</li></ul>
+              <div class="recommendation"><i class="fa-solid fa-lightbulb"></i><p>Introduce an InventoryPricing interface and remove PricingEngine's direct dependency on OrderService.</p></div>
+              <button class="primary-btn" id="previewRefactor"><i class="fa-solid fa-code-compare"></i> Preview Refactor</button>
+            </article>
+          </div>
+        </section>
+
+        <!-- MODERNIZATION -->
+        <section class="page-section" id="modernization-page" data-page="modernization">
+          <div class="page-heading"><div><div class="eyebrow">SIMULATED AI ANALYSIS</div><h1>AI Modernization Strategy</h1><p>Suggested decomposition based on domain cohesion, dependency density and extraction readiness.</p></div><span class="status-badge purple"><i class="fa-solid fa-wand-magic-sparkles"></i> Simulated AI Analysis</span></div>
+          <div class="service-grid" id="serviceGrid"></div>
+          <article class="panel graph-panel"><div class="panel-head"><div><span class="eyebrow">TARGET STATE</span><h2>Proposed Architecture</h2><p>Cleaner service boundaries with an API gateway and event-driven integrations.</p></div><button class="icon-btn" id="modernFit" title="Fit architecture to screen"><i class="fa-solid fa-compress"></i></button></div><div class="cy-container modern-graph" id="modernArchitectureGraph"></div></article>
+          <article class="panel extraction-card"><div><span class="eyebrow">RECOMMENDED FIRST EXTRACTION</span><h2>Notification Service</h2><ul class="check-list"><li>95% extraction readiness</li><li>Low domain coupling</li><li>Few critical dependencies</li><li>No complex transaction ownership</li><li>Good test coverage</li></ul></div><div class="extraction-score"><div class="mini-ring">95%</div><button class="primary-btn" id="addMigrationPlan"><i class="fa-solid fa-plus"></i> Add to Migration Plan</button></div></article>
+        </section>
+
+        <!-- MIGRATION -->
+        <section class="page-section" id="migration-page" data-page="migration">
+          <div class="page-heading"><div><div class="eyebrow">EXECUTION ROADMAP</div><h1>Migration Roadmap</h1><p>A phased path from tightly coupled monolith to modular architecture.</p></div></div>
+          <div class="migration-layout">
+            <div class="timeline" id="migrationTimeline"></div>
+            <aside class="panel progress-panel">
+              <div class="panel-head"><div><span class="eyebrow">TRACKING</span><h2>Overall Modernization Progress</h2></div><strong id="overallProgressValue">38%</strong></div>
+              <div class="progress large"><span id="overallProgressBar" style="width:38%"></span></div>
+              <div class="migration-checklist" id="migrationChecklist"></div>
+              <small class="subtle"><i class="fa-solid fa-floppy-disk"></i> Progress is saved in localStorage.</small>
+            </aside>
+          </div>
+        </section>
+
+        <!-- COMPARE -->
+        <section class="page-section" id="compare-page" data-page="compare">
+          <div class="page-heading"><div><div class="eyebrow">TARGET STATE COMPARISON</div><h1>Before vs After Architecture</h1><p>Compare the current monolith with the proposed modular service architecture.</p></div></div>
+          <div class="compare-grid">
+            <article class="panel compare-card legacy"><div class="compare-title"><div class="compare-icon"><i class="fa-solid fa-cube"></i></div><div><span>BEFORE</span><h2>Legacy Monolith</h2></div></div><div class="compare-metrics"><div><span>Modules</span><strong>47</strong></div><div><span>Databases</span><strong>1 Shared Database</strong></div><div><span>Circular Dependencies</span><strong>12</strong></div><div><span>Technical Debt</span><strong>38%</strong></div><div><span>Independent Deployment</span><strong class="bad">No</strong></div><div><span>Scaling</span><strong>Whole Application</strong></div><div><span>Release Risk</span><strong class="bad">High</strong></div></div><div class="mini-architecture monolith-diagram"><div class="mono-box">MONOLITH<div class="mono-modules"><span>Auth</span><span>Orders</span><span>Payment</span><span>Inventory</span><span>Shipping</span><span>Reports</span></div><div class="shared-db">Shared PostgreSQL</div></div></div></article>
+            <article class="panel compare-card modern"><div class="compare-title"><div class="compare-icon"><i class="fa-solid fa-cubes-stacked"></i></div><div><span>AFTER</span><h2>Proposed Architecture</h2></div></div><div class="compare-metrics"><div><span>Services</span><strong>8</strong></div><div><span>Data Boundaries</span><strong>8</strong></div><div><span>Circular Dependencies</span><strong>2 Transitional</strong></div><div><span>Estimated Technical Debt</span><strong>21%</strong></div><div><span>Independent Deployment</span><strong class="good">Yes</strong></div><div><span>Scaling</span><strong>Per Service</strong></div><div><span>Release Risk</span><strong class="good">Reduced</strong></div></div><div class="mini-architecture service-diagram"><div class="gateway-mini">API Gateway</div><div class="service-mini-grid"><span>Identity</span><span>Orders</span><span>Payment</span><span>Inventory</span><span>Shipping</span><span>Notify</span><span>Reports</span><span>Support</span></div></div></article>
+          </div>
+          <div class="impact-grid"><article><span>Dependency Reduction</span><strong>-46%</strong></article><article><span>Expected Maintainability</span><strong>+31%</strong></article><article><span>Deployment Independence</span><strong>8 Services</strong></article><article><span>Estimated Migration Risk</span><strong>-38%</strong></article></div>
+          <p class="disclaimer"><i class="fa-solid fa-circle-info"></i> Projected values are simulated for demonstration purposes.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Right Drawer -->
+  <aside class="drawer" id="nodeDrawer" aria-hidden="true"><div class="drawer-head"><div><span class="eyebrow">MODULE INSPECTOR</span><h2 id="drawerTitle">Module</h2></div><button class="icon-btn" id="drawerClose" aria-label="Close drawer"><i class="fa-solid fa-xmark"></i></button></div><div id="drawerContent"></div></aside>
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- Analysis Modal -->
+  <div class="modal" id="analysisModal" role="dialog" aria-modal="true" aria-labelledby="analysisTitle"><div class="modal-overlay" data-modal-close></div><div class="modal-card analysis-modal-card"><button class="modal-close icon-btn" data-modal-close aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button><div class="analysis-hero"><div class="scan-icon"><i class="fa-solid fa-code"></i></div><span class="eyebrow">LOCAL SIMULATION</span><h2 id="analysisTitle">Analyzing Atlas ERP Legacy</h2><p id="analysisStep">Preparing analysis...</p></div><div class="progress analysis-progress"><span id="analysisProgressBar" style="width:0%"></span></div><div class="analysis-percent" id="analysisPercent">0%</div><div class="analysis-steps" id="analysisSteps"></div><button class="primary-btn hidden" id="viewResultsBtn">View Results</button></div></div>
+
+  <!-- Refactor Modal -->
+  <div class="modal" id="refactorModal" role="dialog" aria-modal="true" aria-labelledby="refactorTitle"><div class="modal-overlay" data-modal-close></div><div class="modal-card wide-modal"><button class="modal-close icon-btn" data-modal-close aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button><span class="eyebrow">SIMULATED REFACTOR</span><h2 id="refactorTitle">Circular Dependency Refactor Preview</h2><div class="before-after"><div><h3>Before</h3><div class="flow-diagram bad-flow"><span>Order</span><i class="fa-solid fa-arrow-down"></i><span>Inventory</span><i class="fa-solid fa-arrow-down"></i><span>Pricing</span><i class="fa-solid fa-rotate-left"></i><span>Order</span></div></div><div><h3>After</h3><div class="flow-diagram good-flow"><span>Order</span><i class="fa-solid fa-arrow-down"></i><span>InventoryPricing Interface</span><div class="branch"><span>Inventory</span><span>Pricing</span></div></div></div></div><div class="success-banner"><i class="fa-solid fa-circle-check"></i> Circular dependency removed</div></div></div>
+
+  <!-- About Modal -->
+  <div class="modal" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle"><div class="modal-overlay" data-modal-close></div><div class="modal-card about-modal"><button class="modal-close icon-btn" data-modal-close aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button><span class="eyebrow">PROJECT OVERVIEW</span><h2 id="aboutTitle">About LegacyLens</h2><div class="about-grid"><div><h3>Problem</h3><p>Legacy monolithic software becomes difficult to maintain because modules are tightly connected.</p></div><div><h3>Proposed Solution</h3><p>LegacyLens provides visual architecture analysis and modernization recommendations.</p></div><div><h3>Input</h3><p>Legacy application modules and dependencies.</p></div><div><h3>Processing</h3><p>Architecture Mapping → Dependency Analysis → Complexity Analysis → Risk Detection → Service Boundary Identification.</p></div><div class="wide"><h3>Output</h3><p>Interactive Graph • Risk Dashboard • Suggested Microservices • Migration Roadmap</p></div></div></div></div>
+
+  <!-- Copilot -->
+  <button class="copilot-fab" id="copilotFab" aria-label="Open Modernization Copilot" title="Modernization Copilot" aria-expanded="false">AI</button>
+  <aside class="copilot-panel" id="copilotPanel" aria-hidden="true"><div class="copilot-head"><div><span class="eyebrow">LOCAL MOCK ASSISTANT</span><h2>Modernization Copilot</h2><p>Ask questions about the analyzed architecture.</p></div><button class="icon-btn" id="copilotClose" aria-label="Close copilot"><i class="fa-solid fa-xmark"></i></button></div><div class="copilot-disclaimer"><i class="fa-solid fa-microchip"></i> Demo Copilot — Responses use local mock architecture data.</div><div class="copilot-chips" id="copilotChips"><button>What should we extract first?</button><button>Why is OrderService risky?</button><button>Show critical dependencies</button><button>Explain readiness score</button><button>What is technical debt?</button></div><div class="chat-messages" id="chatMessages"><div class="chat-message bot">Hi! I can explain architecture risks, modernization readiness, dependencies and migration planning.</div></div><form class="chat-input-row" id="copilotForm"><input id="copilotInput" placeholder="Ask about the architecture..." autocomplete="off"><button class="primary-btn" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button></form></aside>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.29.2/cytoscape.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/architecture.js"></script>
+  <script src="js/dependencies.js"></script>
+  <script src="js/modernization.js"></script>
+  <script src="js/migration.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/copilot.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+@media (max-width:1350px){
+  .kpi-grid{grid-template-columns:repeat(3,1fr)}
+  .service-grid{grid-template-columns:repeat(2,1fr)}
+  .search-wrap input{width:260px}
+}
+@media (max-width:1120px){
+  :root{--sidebar-width:230px}
+  .two-col,.charts-row,.dependencies-row{grid-template-columns:1fr}
+  .architecture-layout{grid-template-columns:1fr}.inline-details{position:static}
+  .migration-layout{grid-template-columns:1fr}.progress-panel{position:static}
+  .compare-grid{grid-template-columns:1fr}
+  .impact-grid{grid-template-columns:repeat(2,1fr)}
+  .topbar .primary-btn span{display:none}
+  .topbar .primary-btn{width:40px;height:40px;padding:0}
+}
+@media (max-width:900px){
+  .sidebar{transform:translateX(-105%);width:270px!important}.sidebar.mobile-open{transform:none}
+  .sidebar.collapsed{width:270px}.sidebar.collapsed .brand-copy,.sidebar.collapsed .project-switcher label,.sidebar.collapsed .project-switcher select,.sidebar.collapsed .tech-badge span,.sidebar.collapsed .nav-item span,.sidebar.collapsed .privacy-note span{display:initial}.sidebar-collapse{display:none}
+  .main-shell,.sidebar.collapsed~.main-shell{margin-left:0}
+  .mobile-menu{display:inline-flex}.sidebar-overlay.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.48);z-index:45}
+  .topbar{padding:0 14px}.content{padding:18px}.search-wrap input{width:220px}
+  .heading-meta{display:none}.full-graph{height:560px}.compact-graph{height:360px}
+}
+@media (max-width:700px){
+  .breadcrumb{display:none}.search-wrap input{width:44px;padding-right:0;color:transparent;cursor:pointer}.search-wrap input::placeholder{color:transparent}.search-wrap input:focus{width:230px;color:var(--text-primary);padding-right:12px}.search-wrap input:focus::placeholder{color:var(--text-muted)}
+  .avatar{display:none}.page-heading{flex-direction:column}.kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .readiness-layout{grid-template-columns:1fr}.readiness-ring{margin:auto}.health-summary-grid{grid-template-columns:1fr 1fr}
+  .debt-layout{flex-direction:column}.chart-wrap.small{width:100%}.table-heading{align-items:flex-start;flex-direction:column}.table-controls{width:100%;flex-wrap:wrap}.compact-input,.table-controls select{flex:1;min-width:130px}
+  .service-grid{grid-template-columns:1fr}.extraction-card{flex-direction:column;align-items:flex-start;gap:14px}.extraction-score{width:100%;justify-content:space-between}
+  .before-after{grid-template-columns:1fr}.impact-grid{grid-template-columns:1fr 1fr}.copilot-panel{right:12px;left:12px;width:auto;bottom:80px;height:70vh}.copilot-fab{right:16px;bottom:16px}
+  .drawer{width:min(390px,100%)}.about-grid{grid-template-columns:1fr}.about-grid .wide{grid-column:auto}
+}
+@media (max-width:480px){
+  .content{padding:14px}.topbar-right{gap:7px}.notification-dropdown{position:fixed;right:10px;left:10px;top:66px;width:auto}.search-wrap input:focus{position:fixed;left:56px;right:112px;top:16px;width:auto;z-index:90}
+  .kpi-grid{grid-template-columns:1fr}.health-summary-grid{grid-template-columns:1fr}.page-heading h1{font-size:23px}.panel{padding:14px}
+  .impact-grid{grid-template-columns:1fr}.compare-metrics{grid-template-columns:1fr}.service-mini-grid{grid-template-columns:repeat(2,1fr)}
+  .dependency-path{flex-direction:column;align-items:flex-start}.dependency-path i{transform:rotate(90deg)}.full-graph,.dependency-graph,.modern-graph{height:470px}
+}

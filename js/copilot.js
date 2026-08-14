@@ -1,0 +1,13 @@
+(function(){
+  const LL=window.LegacyLens=window.LegacyLens||{};
+  function answer(q){const s=q.toLowerCase();if(s.includes('extract')&&s.includes('first'))return 'Notification Service is the strongest first candidate. It has 95% extraction readiness, low coupling and limited transactional responsibility.';if(s.includes('orderservice')&&s.includes('risk'))return 'OrderService has 11 dependencies, low test coverage and strong coupling with payments, inventory and shipping. Extracting it too early would increase migration risk.';if(s.includes('critical')&&s.includes('depend'))return 'The most urgent dependency problem is the OrderService → InventoryManager → PricingEngine → OrderService circular loop, plus heavy use of Legacy Utilities and the shared database.';if(s.includes('readiness'))return 'The readiness score combines mock indicators for modularity, code quality, testing, dependency health and service extraction readiness. Atlas ERP scores 72 out of 100 overall.';if(s.includes('technical debt'))return 'Technical debt represents code or architecture decisions that make future maintenance harder or more expensive.';return 'This demo copilot can answer questions about modernization readiness, module risks, dependencies, migration planning and service extraction.';}
+  function append(text,type){const host=document.getElementById('chatMessages');if(!host)return;const div=document.createElement('div');div.className=`chat-message ${type}`;div.textContent=text;host.appendChild(div);host.scrollTop=host.scrollHeight;}
+  LL.initCopilot=function(){
+    const panel=document.getElementById('copilotPanel'),fab=document.getElementById('copilotFab'),close=document.getElementById('copilotClose');if(!panel||!fab)return;
+    const setOpen=open=>{panel.classList.toggle('open',open);panel.setAttribute('aria-hidden',open?'false':'true');fab.setAttribute('aria-expanded',open?'true':'false');};
+    fab.addEventListener('click',()=>setOpen(!panel.classList.contains('open')));close?.addEventListener('click',()=>setOpen(false));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))setOpen(false);});
+    document.getElementById('copilotChips')?.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;append(btn.textContent,'user');setTimeout(()=>append(answer(btn.textContent),'bot'),180);});
+    document.getElementById('copilotForm')?.addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('copilotInput');const q=input?.value.trim();if(!q)return;append(q,'user');input.value='';setTimeout(()=>append(answer(q),'bot'),180);});
+  };
+})();
